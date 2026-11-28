@@ -50,14 +50,15 @@ h1{font:600 clamp(44px,6.6vw,92px)/1.02 var(--f);margin:0 0 22px;letter-spacing:
 .frame{border:1px solid var(--ac);border-radius:30px;padding:9px;background:var(--panel);box-shadow:0 0 90px rgba(139,107,255,.25)}
 .pic{position:relative;aspect-ratio:1/1.05;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#34307a,transparent 62%),linear-gradient(170deg,#181a2a,#07070a);display:grid;place-items:center}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pic b{font:300 clamp(110px,16vw,210px)/1 var(--f);color:rgba(242,241,238,.85)}
 .pic small{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:var(--mute);font-size:13px}
-.scan{position:absolute;left:0;right:0;height:26px;top:34%;background:linear-gradient(transparent,rgba(185,166,255,.8),transparent);filter:blur(3px);animation:scan 5s ease-in-out infinite alternate}
+.scan{position:absolute;left:0;right:0;height:26px;top:34%;background:linear-gradient(transparent,rgba(185,166,255,.8),transparent);filter:blur(3px);animation:scan 5s ease-in-out infinite alternate;mix-blend-mode:screen;opacity:.55}
 @keyframes scan{from{top:18%}to{top:70%}}
 @media(max-width:860px){.hg{grid-template-columns:1fr}.frame{max-width:440px}}
 /* showreel */
 .reel{position:relative;aspect-ratio:16/9;border-radius:26px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#1c1840,#0b0b10 60%,#1d1330);cursor:pointer}
-.reel video,.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.reel video,.reel iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
 .reel .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;}
 .reel .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
 .reel .ph > div{position:relative;z-index:2;}
@@ -89,7 +90,7 @@ h1{font:600 clamp(44px,6.6vw,92px)/1.02 var(--f);margin:0 0 22px;letter-spacing:
 @media(max-width:760px){.grid2{grid-template-columns:1fr}}
 dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:22px;padding:0;width:min(820px,92vw);max-height:92vh;overflow:auto;position:relative}
 dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(6px)}
-#dv{aspect-ratio:16/9;position:relative}#dv video,#dv iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#dv{aspect-ratio:16/9;position:relative;background:#000}#dv video,#dv iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
 dialog .in{padding:24px 30px 30px}dialog h3{font:400 34px/1.1 var(--f);margin:12px 0 8px}
 .x{position:absolute;top:12px;right:12px;z-index:3;background:rgba(0,0,0,.65);color:#fff;border:0;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
 /* process */
@@ -144,6 +145,35 @@ dialog.v{width:min(400px,92vw)}dialog.v #dv{aspect-ratio:9/16}
 </style>
 </head>
 <body>
+<!-- Illustrated stand-in portrait. To use a real photo, replace each <svg>…</svg> inside .pic with <img src="your-photo.jpg" alt="Vijay Bokoliya"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<radialGradient id="avGlow" cx="50%" cy="38%" r="55%"><stop offset="0" stop-color="#8b6bff" stop-opacity=".55"/><stop offset="1" stop-color="#8b6bff" stop-opacity="0"/></radialGradient>
+<linearGradient id="avShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26264a"/><stop offset="1" stop-color="#0d0d1a"/></linearGradient>
+<linearGradient id="avSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3b08f"/><stop offset="1" stop-color="#c28866"/></linearGradient>
+<linearGradient id="avBand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b6bff"/><stop offset="1" stop-color="#b9a6ff"/></linearGradient>
+<symbol id="avatar" viewBox="0 0 400 420">
+<circle cx="200" cy="170" r="190" fill="url(#avGlow)"/>
+<path d="M30 420 C30 332 110 300 200 300 C290 300 370 332 370 420 Z" fill="url(#avShirt)"/>
+<path d="M30 420 C30 332 110 300 200 300 C290 300 370 332 370 420" fill="none" stroke="#8b6bff" stroke-opacity=".55" stroke-width="2"/>
+<path d="M170 248 L170 306 Q200 328 230 306 L230 248 Z" fill="#b98260"/>
+<path d="M170 296 Q200 322 230 296 L230 312 Q200 334 170 312 Z" fill="#1b1b34"/>
+<ellipse cx="136" cy="198" rx="10" ry="16" fill="#c98f6c"/>
+<ellipse cx="264" cy="198" rx="10" ry="16" fill="#c98f6c"/>
+<ellipse cx="200" cy="190" rx="66" ry="80" fill="url(#avSkin)"/>
+<path d="M132 182 C124 108 162 82 204 82 C248 82 278 112 268 182 C262 152 246 134 222 130 C190 142 158 142 132 182 Z" fill="#14121f"/>
+<path d="M162 176 Q178 168 192 176" fill="none" stroke="#14121f" stroke-width="5" stroke-linecap="round"/>
+<path d="M208 176 Q222 168 238 176" fill="none" stroke="#14121f" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="178" cy="196" rx="5.5" ry="6.5" fill="#1b1220"/>
+<ellipse cx="222" cy="196" rx="5.5" ry="6.5" fill="#1b1220"/>
+<path d="M200 200 L196 222 Q200 226 206 222" fill="none" stroke="#a8704f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M182 238 Q200 252 218 238" fill="none" stroke="#7a4a3a" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M128 196 C118 104 160 62 200 62 C240 62 282 104 272 196" fill="none" stroke="url(#avBand)" stroke-width="10" stroke-linecap="round"/>
+<rect x="110" y="178" width="28" height="58" rx="13" fill="#b9a6ff"/>
+<rect x="116" y="186" width="16" height="42" rx="8" fill="#2a2570"/>
+<rect x="262" y="178" width="28" height="58" rx="13" fill="#b9a6ff"/>
+<rect x="268" y="186" width="16" height="42" rx="8" fill="#2a2570"/>
+</symbol>
+</defs></svg>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav id="nav"><a class="logo" href="#hero">Vijay Bokoliya</a>
 <ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li><li><a href="#tools">Tools</a></li></ul>
@@ -159,7 +189,7 @@ dialog.v{width:min(400px,92vw)}dialog.v #dv{aspect-ratio:9/16}
 <div class="hero-btns"><a class="btn p" href="#work">View my work</a><a class="btn" href="#contact">Contact me</a></div>
 <div class="proof"><div class="av"><span style="background:#2a2570;color:#cfc6ff">Pr</span><span style="background:#2a1f5c;color:#d9b8ff">Ae</span><span style="background:#10345a;color:#8fd0ff">Ps</span><span style="background:#13342e;color:#7ff0d2">AI</span></div><div>Edited in Premiere Pro, After Effects<br>&amp; Photoshop</div></div>
 </div>
-<div class="frame"><div class="pic" id="portrait"><div class="scan"></div><b>VB</b><small>Replace with your portrait</small></div></div>
+<div class="frame"><div class="pic" id="portrait"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated portrait of Vijay Bokoliya wearing headphones"><use href="#avatar"/></svg><div class="scan"></div></div></div>
 </div></header>
 
 <section id="showreel"><div class="wrap">
@@ -194,7 +224,7 @@ dialog.v{width:min(400px,92vw)}dialog.v #dv{aspect-ratio:9/16}
 
 <section id="about"><div class="wrap">
 <div class="about">
-<div class="pic"><b>VB</b><small>Replace with your photo</small></div>
+<div class="pic"><svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustrated portrait of Vijay Bokoliya wearing headphones"><use href="#avatar"/></svg></div>
 <div><h2>About Me</h2><p class="nm2">Vijay Bokoliya</p>
 <p>I’m Vijay Bokoliya, a video editor and motion graphics artist who loves visual storytelling and digital content. I help brands and creators turn raw footage into engaging, high-impact videos.</p>
 <p>From property films and social reels to commercial ads, I combine pacing, sound, motion graphics and creative editing so every second counts. AI tools help me move faster on ideas and visuals, and the craft stays mine.</p>
@@ -224,14 +254,15 @@ dialog.v{width:min(400px,92vw)}dialog.v #dv{aspect-ratio:9/16}
 <script>
 /* ===== EDIT ME ===== */
 const SHOWREEL_SRC = "Assignment%2011%20Startups%20Ideas.mp4";
-const PROJECTS = [  // 5 vertical reels (1080x1920) then 2 landscape films (1920x1080, w:1). video: mp4/embed URL; hue: placeholder colour
+const SHOWREEL_POSTER = "showreel-thumbnail.jpg";
+const PROJECTS = [  // 5 vertical reels (1080x1920) then 2 landscape films (1920x1080, w:1). video: mp4/embed URL; thumb: image URL; hue: placeholder colour
  {t:"Social Reel",c:"Social Media Reels",d:"Hook-first vertical edit with kinetic captions made for Instagram and Shorts.",dur:"00:18",hue:285},
  {t:"Property Reel",c:"Real Estate Films",d:"A vertical property teaser with smooth transitions and warm grading.",dur:"00:25",hue:20},
  {t:"Product Ad",c:"Commercial Advertisements",d:"A punchy vertical ad with tight pacing, sound design and bold type.",dur:"00:30",hue:215},
  {t:"Kinetic Type",c:"Motion Graphics",d:"Animated text and graphics built in After Effects.",dur:"00:15",hue:170},
  {t:"Creative Cut",c:"Creative Editing",d:"A rhythm-driven edit with speed ramps, match cuts and music sync.",dur:"00:22",hue:330},
  {t:"Skyline Residences",c:"Real Estate Films",d:"A cinematic walkthrough of a luxury apartment tower with smooth camera moves and premium grading.",dur:"01:24",hue:255,w:1},
-{t:"Brand Launch Film",c:"Commercial Advertisements",d:"A cinematic brand film combining footage, 2D motion and bold typography.",dur:"01:05",hue:195,w:1,video:"Victory%20Headphone%20commercial%20ad.mp4"}
+{t:"Brand Launch Film",c:"Commercial Advertisements",d:"A cinematic brand film combining footage, 2D motion and bold typography.",dur:"01:05",hue:195,w:1,video:"Victory%20Headphone%20commercial%20ad.mp4",thumb:"Victory%20Headphones%20Thumbnail.jpg"}
 ];
 const SERVICES=[["Professional Video Editing","Clean, well-paced cuts with color correction, sound design and delivery for any platform."],["Motion Graphics","Animated titles, lower thirds and logo stings built in After Effects to match your brand."],["Social Media Content","Vertical reels and shorts with strong hooks and captions, ready to post."],["Promotional Videos","Product, business and event promos that explain the offer fast."],["Creative Visual Storytelling","Concept-led edits that find the story in your footage."]];
 const STEPS=[["Content received","Share your footage and references through Google Drive or Dropbox."],["Edit & flow","I shape pacing, sound design and motion graphics around your story."],["Revisions","Review the cut and request changes until it feels right."],["Delivery","Final files exported in the formats your platforms need."]];
@@ -243,11 +274,22 @@ const hs=h=>`linear-gradient(160deg,hsl(${h} 65% 42%),hsl(${(h+35)%360} 55% 12%)
 // nav
 const nav=$("#nav"),mb=$("#mb");mb.onclick=()=>{const o=nav.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
 nav.onclick=e=>{if(e.target.tagName==="A")nav.classList.remove("open")};
-// showreel
-const reel=$("#reel");
-function media(s){if(!s)return"";return/youtu|vimeo|embed/.test(s)?`<iframe src="${s}" allow="autoplay;fullscreen" allowfullscreen></iframe>`:`<video src="${s}" controls autoplay playsinline></video>`}
-const playReel=()=>{if(SHOWREEL_SRC)reel.innerHTML=media(SHOWREEL_SRC);else reel.querySelector("small").textContent="No video set yet. Add your file or embed link to SHOWREEL_SRC."};
-reel.onclick=playReel;reel.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();playReel()}};
+// video helper: iframe for YouTube/Vimeo/embed links, <video> for files
+function media(s,poster){
+ if(!s)return"";
+ if(/youtu|vimeo|embed/.test(s)){const u=s+(s.includes("?")?"&":"?")+"autoplay=1";return`<iframe src="${u}" allow="autoplay;fullscreen" allowfullscreen></iframe>`}
+ return`<video src="${s}" controls autoplay playsinline preload="metadata"${poster?` poster="${poster}"`:""}></video>`;
+}
+// showreel (plays once; clicks on the player controls no longer restart the video)
+const reel=$("#reel");let reelOn=false;
+const playReel=()=>{
+ if(reelOn)return;
+ if(!SHOWREEL_SRC){reel.querySelector("small").textContent="No video set yet. Add your file or embed link to SHOWREEL_SRC.";return}
+ reelOn=true;reel.removeAttribute("role");reel.removeAttribute("tabindex");reel.removeAttribute("aria-label");reel.style.cursor="default";
+ reel.innerHTML=media(SHOWREEL_SRC,SHOWREEL_POSTER);
+};
+reel.addEventListener("click",playReel);
+reel.addEventListener("keydown",e=>{if(e.target===reel&&(e.key==="Enter"||e.key===" ")){e.preventDefault();playReel()}});
 // projects
 const cats=["All",...new Set(PROJECTS.map(p=>p.c))];
 $("#filters").innerHTML=cats.map((c,i)=>`<button class="${i?"":"on"}" data-c="${c}">${c}</button>`).join("");
@@ -256,12 +298,14 @@ $("#grid").innerHTML=PROJECTS.map((p,i)=>p.w?"":card(p,i)).join("");
 $("#grid2").innerHTML=PROJECTS.map((p,i)=>p.w?card(p,i):"").join("");
 $("#filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
 document.querySelectorAll(".card").forEach(c=>c.classList.toggle("hide",b.dataset.c!=="All"&&c.dataset.c!==b.dataset.c));[["#grid","#sh1"],["#grid2","#sh2"]].forEach(([g,h])=>$(h).hidden=!$(g).querySelector(".card:not(.hide)"));window.ScrollTrigger&&ScrollTrigger.refresh()};
-const dlg=$("#dlg"),closeD=()=>{dlg.close();$("#dv").innerHTML=""};
+// project popup. Clearing #dv on the dialog's "close" event stops playback for every way of closing (X, backdrop click, Esc key)
+const dlg=$("#dlg");
+dlg.addEventListener("close",()=>{$("#dv").innerHTML=""});
 const openP=e=>{const c=e.target.closest(".card");if(!c)return;const p=PROJECTS[c.dataset.i];
-$("#dv").innerHTML=p.video?media(p.video):`<div style="position:absolute;inset:0;background:${hs(p.hue)};display:grid;place-items:center;font-size:15px;padding:20px;text-align:center">Placeholder. Add a video link in PROJECTS.</div>`;
+$("#dv").innerHTML=p.video?media(p.video,p.thumb):`<div style="position:absolute;inset:0;background:${hs(p.hue)};display:grid;place-items:center;font-size:15px;padding:20px;text-align:center">Video coming soon.</div>`;
 dlg.classList.toggle("v",!p.w);$("#dc").textContent=p.c;$("#dt").textContent=p.t;$("#dd").textContent=p.d;dlg.showModal()};
 $("#grid").onclick=$("#grid2").onclick=openP;
-$("#dx").onclick=closeD;dlg.onclick=e=>{if(e.target===dlg)closeD()};
+$("#dx").onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 // sections
 $("#svc").innerHTML=SERVICES.map(s=>`<div class="sv"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
 $("#steps").innerHTML=STEPS.map((s,i)=>`<div class="step"><div class="t"><div class="dots">${[0,1,2,3].map(k=>`<i class="${k<=i?"on":""}"></i>`).join("")}</div><span>0${i+1}</span></div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
