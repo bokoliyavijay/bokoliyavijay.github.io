@@ -77,14 +77,13 @@ h1{font:600 clamp(44px,6.6vw,92px)/1.02 var(--f);margin:0 0 22px;letter-spacing:
 .card.w{aspect-ratio:16/9}
 .card .th{position:absolute;inset:0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
 .card:hover .th{transform:scale(1.07)}
+.th video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .card .th::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.25),transparent 30%,transparent 60%,rgba(0,0,0,.6))}
 .chip{position:absolute;left:14px;background:rgba(0,0,0,.78);border-radius:8px;padding:3px 10px;font:500 14px var(--f);z-index:2}
 .chip.a{top:14px}.chip.b{top:48px;font-weight:400;font-size:13px}
-.bar{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);border-radius:10px;padding:9px 14px;font-size:13px;font-variant-numeric:tabular-nums}
-.bar i{width:0;height:0;border-left:11px solid #fff;border-top:7px solid transparent;border-bottom:7px solid transparent}
-.bar u{flex:1;height:3px;background:rgba(255,255,255,.25);border-radius:3px;position:relative;text-decoration:none}
-.bar u::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ac2);border-radius:3px;transition:width 1.6s}
-.card:hover .bar u::after{width:70%}
+.pb{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(139,107,255,.9);display:grid;place-items:center;z-index:2;box-shadow:0 0 0 10px rgba(139,107,255,.18);transition:transform .3s,background .3s}
+.pb::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.card:hover .pb{transform:scale(1.12);background:var(--ac2)}
 .card.hide{display:none}
 @media(max-width:1000px){.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin:0 calc(-1*clamp(18px,4vw,40px));padding-inline:clamp(18px,4vw,40px)}.grid .card{flex:0 0 min(62vw,250px);scroll-snap-align:start}}
 @media(max-width:760px){.grid2{grid-template-columns:1fr}}
@@ -255,14 +254,16 @@ dialog.v{width:min(400px,92vw)}dialog.v #dv{aspect-ratio:9/16}
 /* ===== EDIT ME ===== */
 const SHOWREEL_SRC = "Assignment%2011%20Startups%20Ideas.mp4";
 const SHOWREEL_POSTER = "showreel-thumbnail.jpg";
-const PROJECTS = [  // 5 vertical reels (1080x1920) then 2 landscape films (1920x1080, w:1). video: mp4/embed URL; thumb: image URL; hue: placeholder colour
- {t:"Social Reel",c:"Social Media Reels",d:"Hook-first vertical edit with kinetic captions made for Instagram and Shorts.",dur:"00:18",hue:285},
- {t:"Property Reel",c:"Real Estate Films",d:"A vertical property teaser with smooth transitions and warm grading.",dur:"00:25",hue:20},
- {t:"Product Ad",c:"Commercial Advertisements",d:"A punchy vertical ad with tight pacing, sound design and bold type.",dur:"00:30",hue:215},
- {t:"Kinetic Type",c:"Motion Graphics",d:"Animated text and graphics built in After Effects.",dur:"00:15",hue:170},
- {t:"Creative Cut",c:"Creative Editing",d:"A rhythm-driven edit with speed ramps, match cuts and music sync.",dur:"00:22",hue:330},
- {t:"Skyline Residences",c:"Real Estate Films",d:"A cinematic walkthrough of a luxury apartment tower with smooth camera moves and premium grading.",dur:"01:24",hue:255,w:1},
-{t:"Brand Launch Film",c:"Commercial Advertisements",d:"A cinematic brand film combining footage, 2D motion and bold typography.",dur:"01:05",hue:195,w:1,video:"Victory%20Headphone%20commercial%20ad.mp4",thumb:"Victory%20Headphones%20Thumbnail.jpg"}
+const PROJECTS = [  // vertical reels (1080x1920) first, then landscape films (1920x1080, w:1). video: mp4/embed URL; thumb: image URL (if no thumb, the first frame of the video is used); hue: placeholder colour
+ {t:"Success in Trading: You vs Yourself",c:"Creative Editing",d:"A story-driven edit on the mindset behind success in trading, paced for retention.",hue:150,video:"Assignment%2015%20Success%20in%20trading%20%28You%20Vs%20Yourself%29.mp4"},
+ {t:"Namo Bharat RRTS",c:"Creative Editing",d:"A cinematic edit on Namo Bharat, India's regional rapid transit system.",hue:200,video:"Namo%20Bharat%20RRTS.mp4"},
+ {t:"Social Reel",c:"Social Media Reels",d:"Hook-first vertical edit with kinetic captions made for Instagram and Shorts.",hue:285},
+ {t:"Property Reel",c:"Real Estate Films",d:"A vertical property teaser with smooth transitions and warm grading.",hue:20},
+ {t:"Product Ad",c:"Commercial Advertisements",d:"A punchy vertical ad with tight pacing, sound design and bold type.",hue:215},
+ {t:"Kinetic Type",c:"Motion Graphics",d:"Animated text and graphics built in After Effects.",hue:170},
+ {t:"Creative Cut",c:"Creative Editing",d:"A rhythm-driven edit with speed ramps, match cuts and music sync.",hue:330},
+ {t:"Skyline Residences",c:"Real Estate Films",d:"A cinematic walkthrough of a luxury apartment tower with smooth camera moves and premium grading.",hue:255,w:1},
+ {t:"Brand Launch Film",c:"Commercial Advertisements",d:"A cinematic brand film combining footage, 2D motion and bold typography.",hue:195,w:1,video:"Victory%20Headphone%20commercial%20ad.mp4",thumb:"Victory%20Headphones%20Thumbnail.jpg"}
 ];
 const SERVICES=[["Professional Video Editing","Clean, well-paced cuts with color correction, sound design and delivery for any platform."],["Motion Graphics","Animated titles, lower thirds and logo stings built in After Effects to match your brand."],["Social Media Content","Vertical reels and shorts with strong hooks and captions, ready to post."],["Promotional Videos","Product, business and event promos that explain the offer fast."],["Creative Visual Storytelling","Concept-led edits that find the story in your footage."]];
 const STEPS=[["Content received","Share your footage and references through Google Drive or Dropbox."],["Edit & flow","I shape pacing, sound design and motion graphics around your story."],["Revisions","Review the cut and request changes until it feels right."],["Delivery","Final files exported in the formats your platforms need."]];
@@ -293,7 +294,9 @@ reel.addEventListener("keydown",e=>{if(e.target===reel&&(e.key==="Enter"||e.key=
 // projects
 const cats=["All",...new Set(PROJECTS.map(p=>p.c))];
 $("#filters").innerHTML=cats.map((c,i)=>`<button class="${i?"":"on"}" data-c="${c}">${c}</button>`).join("");
-const card=(p,i)=>`<button class="card${p.w?" w":""}" data-i="${i}" data-c="${p.c}"><div class="th" style="background:${p.thumb?`url('${p.thumb}') center/cover no-repeat`:hs(p.hue)}"></div><span class="chip a">${p.t}</span><span class="chip b">${p.c}</span><div class="bar"><i></i><span>${p.dur}</span><u></u></div></button>`;
+// card thumbnail: poster image if given, else the video's first frame, else a colour placeholder
+const thumb=p=>p.thumb?`<div class="th" style="background:url('${p.thumb}') center/cover no-repeat"></div>`:p.video&&!/youtu|vimeo|embed/.test(p.video)?`<div class="th" style="background:${hs(p.hue)}"><video src="${p.video}#t=0.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video></div>`:`<div class="th" style="background:${hs(p.hue)}"></div>`;
+const card=(p,i)=>`<button class="card${p.w?" w":""}" data-i="${i}" data-c="${p.c}" aria-label="Play ${p.t}">${thumb(p)}<span class="chip a">${p.t}</span><span class="chip b">${p.c}</span><span class="pb" aria-hidden="true"></span></button>`;
 $("#grid").innerHTML=PROJECTS.map((p,i)=>p.w?"":card(p,i)).join("");
 $("#grid2").innerHTML=PROJECTS.map((p,i)=>p.w?card(p,i):"").join("");
 $("#filters").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#filters button").forEach(x=>x.classList.toggle("on",x===b));
