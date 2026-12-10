@@ -36,7 +36,8 @@ nav ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font-size:15px}
 nav ul a{opacity:.75;transition:opacity .2s}nav ul a:hover{opacity:1}
 nav .btn{padding:11px 22px;font-size:15px}
 .menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:9px 16px;font:inherit;font-size:15px;min-height:44px}
-@media(max-width:860px){nav ul,nav .nb>.btn{display:none}.menu{display:block}
+/* phones and tablets: the menu bar stays at the top of the page and scrolls away, so it never covers the content */
+@media(max-width:860px){html{scroll-padding-top:16px}nav{position:absolute}nav.solid:not(.open){background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent}nav ul,nav .nb>.btn{display:none}.menu{display:block}
 nav.open ul{display:flex;flex-direction:column;gap:4px;position:absolute;left:0;right:0;top:100%;background:rgba(11,11,11,.97);border-bottom:1px solid var(--line);padding:10px clamp(18px,4vw,40px) 18px}
 nav.open ul a{display:block;padding:12px 0;font-size:18px;opacity:1}}
 /* hero: headline on top, showreel monitor right under it */
@@ -280,17 +281,17 @@ footer{padding:20px 0 34px;color:var(--mute);font-size:14px;overflow:hidden}
 /* ===== EDIT ME ===== */
 const BG_STYLE = "film";  // moving background: "dust" (projector beam with floating dust), "film" (drifting film strips) or "waves" (sound waves)
 const CONTACT_EMAIL = "BokoliyaVijay99@gmail.com";  // contact form messages are delivered here by FormSubmit (formsubmit.co)
-const SHOWREEL_SRC = "Assignment%2011%20Startups%20Ideas.mp4";
+const SHOWREEL_SRC = "https://youtu.be/C0AZdoIbvkU";  // How Airbnb, Uber & Canva Really Started
 const SHOWREEL_POSTER = "showreel-thumbnail.jpg";
-const PROJECTS = [  // vertical reels (1080x1920) first, then landscape films (1920x1080, w:1). video: mp4/embed URL; thumb: image URL (if no thumb, the first frame of the video is used); hue: placeholder colour
- {t:"Success in Trading: You vs Yourself",c:"Creative Editing",d:"A story-driven edit on the mindset behind success in trading, paced for retention.",hue:150,video:"Assignment%2015%20Success%20in%20trading%20%28You%20Vs%20Yourself%29.mp4"},
- {t:"Namo Bharat RRTS",c:"Creative Editing",d:"A cinematic edit on Namo Bharat, India's regional rapid transit system.",hue:200,video:"Namo%20Bharat%20RRTS.mp4"},
+const PROJECTS = [  // vertical reels (1080x1920) first, then landscape films (1920x1080, w:1). video: a YouTube link (watch, youtu.be or Shorts link all work) or an mp4 file; thumb: image URL (if no thumb, the first frame of the video is used); hue: placeholder colour
+ {t:"Success in Trading: You vs Yourself",c:"Creative Editing",d:"A story-driven edit on the mindset behind success in trading, paced for retention.",hue:150,video:"https://youtube.com/shorts/JYYybteTfBY"},
+ {t:"Namo Bharat RRTS",c:"Creative Editing",d:"A cinematic edit on Namo Bharat, India's regional rapid transit system.",hue:200,video:"https://youtube.com/shorts/LyosPTBm1t8"},
  {t:"Social Reel",c:"Social Media Reels",d:"Hook-first vertical edit with kinetic captions made for Instagram and Shorts.",hue:285},
  {t:"Property Reel",c:"Real Estate Films",d:"A vertical property teaser with smooth transitions and warm grading.",hue:20},
  {t:"Product Ad",c:"Commercial Advertisements",d:"A punchy vertical ad with tight pacing, sound design and bold type.",hue:215},
  {t:"Kinetic Type",c:"Motion Graphics",d:"Animated text and graphics built in After Effects.",hue:170},
  {t:"Skyline Residences",c:"Real Estate Films",d:"A cinematic walkthrough of a luxury apartment tower with smooth camera moves and premium grading.",hue:255,w:1},
- {t:"Brand Launch Film",c:"Commercial Advertisements",d:"A cinematic brand film combining footage, 2D motion and bold typography.",hue:195,w:1,video:"Victory%20Headphone%20commercial%20ad.mp4",thumb:"Victory%20Headphones%20Thumbnail.jpg"}
+ {t:"Brand Launch Film",c:"Commercial Advertisements",d:"A cinematic brand film combining footage, 2D motion and bold typography.",hue:195,w:1,video:"https://youtu.be/KVfd6JlwGbg",thumb:"Victory%20Headphones%20Thumbnail.jpg"}
 ];
 const SERVICES=[["Professional Video Editing","Clean, well-paced cuts with color correction, sound design and delivery for any platform."],["Motion Graphics","Animated titles, lower thirds and logo stings built in After Effects to match your brand."],["Social Media Content","Vertical reels and shorts with strong hooks and captions, ready to post."],["Promotional Videos","Product, business and event promos that explain the offer fast."],["Creative Visual Storytelling","Concept-led edits that find the story in your footage."]];
 const STEPS=[["Content received","Share your footage and references through Google Drive or Dropbox."],["Edit & flow","I shape pacing, sound design and motion graphics around your story."],["Revisions","Review the cut and request changes until it feels right."],["Delivery","Final files exported in the formats your platforms need."]];
@@ -307,9 +308,13 @@ nav.addEventListener("click",e=>{if(e.target.closest("a")){nav.classList.remove(
 const solid=()=>nav.classList.toggle("solid",scrollY>30);
 addEventListener("scroll",solid,{passive:true});solid();
 // video helper: iframe for YouTube/Vimeo/embed links, <video> for files (no download button, no picture-in-picture)
+// YouTube: works with any link format (watch?v=, youtu.be/, /shorts/, /embed/) and returns the video id
+const ytId=s=>{const m=String(s||"").match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{11})/);return m?m[1]:""};
 function media(s,poster){
  if(!s)return"";
- if(/youtu|vimeo|embed/.test(s)){const u=s+(s.includes("?")?"&":"?")+"autoplay=1";return`<iframe src="${u}" allow="autoplay;fullscreen" allowfullscreen></iframe>`}
+ const y=ytId(s);
+ if(y)return`<iframe src="https://www.youtube-nocookie.com/embed/${y}?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="YouTube video player" allow="autoplay;encrypted-media;fullscreen;picture-in-picture" allowfullscreen></iframe>`;
+ if(/vimeo|embed/.test(s)){const u=s+(s.includes("?")?"&":"?")+"autoplay=1";return`<iframe src="${u}" allow="autoplay;fullscreen" allowfullscreen></iframe>`}
  return`<video src="${s}" controls controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false" autoplay playsinline preload="metadata"${poster?` poster="${poster}"`:""}></video>`;
 }
 // showreel (plays once, inside the monitor)
@@ -329,7 +334,7 @@ $("#mq").innerHTML=`<div class="mqg">${trow}</div><div class="mqg" aria-hidden="
 // projects
 const cats=["All",...new Set(PROJECTS.map(p=>p.c))];
 $("#filters").innerHTML=cats.map((c,i)=>`<button class="${i?"":"on"}" data-c="${c}">${c}</button>`).join("");
-const thumb=p=>p.thumb?`<div class="th" style="background:url('${p.thumb}') center/cover no-repeat"></div>`:p.video&&!/youtu|vimeo|embed/.test(p.video)?`<div class="th" style="background:${hs(p.hue)}"><video src="${p.video}#t=0.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video></div>`:`<div class="th" style="background:${hs(p.hue)}"></div>`;
+const thumb=p=>p.thumb?`<div class="th" style="background:url('${p.thumb}') center/cover no-repeat"></div>`:ytId(p.video)?`<div class="th" style="background:url('https://i.ytimg.com/vi/${ytId(p.video)}/hqdefault.jpg') center/cover no-repeat,${hs(p.hue)}"></div>`:p.video&&!/youtu|vimeo|embed/.test(p.video)?`<div class="th" style="background:${hs(p.hue)}"><video src="${p.video}#t=0.5" muted playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video></div>`:`<div class="th" style="background:${hs(p.hue)}"></div>`;
 const soon=(p,i)=>`<div class="card soon${p.w?" w":""}" data-i="${i}" data-c="${p.c}"><div class="th" style="background:${hs(p.hue)}"></div><span class="chip a">${p.t}</span><span class="cs"><i></i><b>Coming soon</b><small>Currently in the edit</small></span><span class="chip b">${p.c}</span></div>`;
 const card=(p,i)=>!p.video?soon(p,i):`<button class="card${p.w?" w":""}" data-i="${i}" data-c="${p.c}" aria-label="Play ${p.t}">${thumb(p)}<span class="chip a">${p.t}</span><span class="chip b">${p.c}</span><span class="pb" aria-hidden="true"></span></button>`;
 const g=$("#grid");
