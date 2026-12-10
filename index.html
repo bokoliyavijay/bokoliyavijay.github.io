@@ -158,6 +158,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--ac)}
 footer{padding:20px 0 34px;color:var(--mute);font-size:14px;overflow:hidden}
 .big{font:600 clamp(52px,13vw,190px)/.9 var(--f);letter-spacing:-.06em;color:rgba(242,241,238,.07);white-space:nowrap;margin-bottom:18px}
 .fl{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* moving background (canvas) and film grain, behind all content */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+#fx{position:absolute;inset:0;width:100%;height:100%;display:block}
+.grain{position:fixed;inset:-50%;z-index:0;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(1%,3%)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -192,6 +197,7 @@ footer{padding:20px 0 34px;color:var(--mute);font-size:14px;overflow:hidden}
 </symbol>
 </defs></svg>
 
+<div class="bg" aria-hidden="true"><canvas id="fx"></canvas></div><div class="grain" aria-hidden="true"></div>
 <nav id="nav"><div class="wrap nb">
 <a class="logo" href="#hero"><i></i>Vijay Bokoliya</a>
 <ul id="links"><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
@@ -262,6 +268,7 @@ footer{padding:20px 0 34px;color:var(--mute);font-size:14px;overflow:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 /* ===== EDIT ME ===== */
+const BG_STYLE = "film";  // moving background: "dust" (projector beam with floating dust), "film" (drifting film strips) or "waves" (sound waves)
 const SHOWREEL_SRC = "Assignment%2011%20Startups%20Ideas.mp4";
 const SHOWREEL_POSTER = "showreel-thumbnail.jpg";
 const PROJECTS = [  // vertical reels (1080x1920) first, then landscape films (1920x1080, w:1). video: mp4/embed URL; thumb: image URL (if no thumb, the first frame of the video is used); hue: placeholder colour
@@ -349,6 +356,66 @@ const head=p=>{tl.style.setProperty("--p",p);clips.forEach((c,i)=>c.classList.to
 $("#stats").innerHTML=STATS.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("");
 $("#form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
 location.href=`mailto:BokoliyaVijay99@gmail.com?subject=${encodeURIComponent("Project enquiry: "+(f.get("p")||"New project"))}&body=${encodeURIComponent(f.get("m")+"\n\n— "+f.get("n"))}`};
+// creative background, drawn on a canvas behind the page (choose the style with BG_STYLE at the top)
+const cv=$("#fx"),fx=cv.getContext&&cv.getContext("2d"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(fx){
+let bgMode=BG_STYLE,W=0,H=0,D=1,parts=[],strips=[],raf=0,last=0;
+const rr=(o,x,y,w,h,r)=>{o.beginPath();o.roundRect?o.roundRect(x,y,w,h,r):o.rect(x,y,w,h)};
+// one repeating piece of film: sprocket holes and four frames, each with a little "shot" (a sun over hills)
+const tile=(h,seed)=>{
+ const fw=Math.round(h*1.45),band=Math.round(h*.16),tw=fw*4,c=document.createElement("canvas");
+ c.width=Math.round(tw*D);c.height=Math.round(h*D);const o=c.getContext("2d");o.scale(D,D);
+ o.fillStyle="#ece6e1";o.fillRect(0,0,tw,h);o.globalCompositeOperation="destination-out";
+ const hw=band*.6,hh=band*.5;
+ for(let x=hw*.5;x<tw;x+=hw*1.9){rr(o,x,(band-hh)/2,hw,hh,2);o.fill();rr(o,x,h-band+(band-hh)/2,hw,hh,2);o.fill()}
+ for(let i=0;i<4;i++){
+  const x=i*fw+fw*.05,y=band+h*.05,w=fw*.9,fh=h-band*2-h*.1,hue=(seed*13+i*9)%32;
+  o.globalCompositeOperation="destination-out";rr(o,x,y,w,fh,4);o.fill();o.globalCompositeOperation="source-over";
+  const g=o.createLinearGradient(0,y,0,y+fh);g.addColorStop(0,`hsla(${hue},85%,62%,.5)`);g.addColorStop(1,`hsla(${hue},60%,20%,.12)`);
+  o.fillStyle=g;rr(o,x,y,w,fh,4);o.fill();
+  o.fillStyle=`hsla(${hue+20},95%,80%,.6)`;o.beginPath();o.arc(x+w*(.3+.2*((seed+i)%3)),y+fh*.42,fh*.16,0,6.283);o.fill();
+  o.fillStyle="rgba(10,10,10,.55)";o.beginPath();o.moveTo(x,y+fh);o.lineTo(x,y+fh*.72);o.quadraticCurveTo(x+w*.35,y+fh*(.55+.1*(i%2)),x+w*.6,y+fh*.7);o.quadraticCurveTo(x+w*.8,y+fh*.8,x+w,y+fh*.66);o.lineTo(x+w,y+fh);o.closePath();o.fill();
+ }
+ return{c,tw,h};
+};
+const build=()=>{
+ if(bgMode==="dust"){const n=Math.round(Math.min(170,W*H/8000));parts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:.4+Math.random()*1.7,vx:(Math.random()-.5)*.12,vy:-(.04+Math.random()*.22),p:Math.random()*6.28,red:Math.random()<.18}))}
+ if(bgMode==="film"){const k=Math.min(1,W/1200)*.8+.2;strips=[[.16,150,.014,.1,.12],[.52,230,-.009,.06,.28],[.86,120,.02,.11,.06]].map(([y,h,sp,a,dp],i)=>({y,sp,a,dp,...tile(Math.round(h*k),i+1)}))}
+};
+const size=()=>{const w=innerWidth,h=innerHeight;if(W&&w===W&&Math.abs(h-H)<120)return;W=w;H=h;D=Math.min(devicePixelRatio||1,1.5);cv.width=Math.round(W*D);cv.height=Math.round(H*D);fx.setTransform(D,0,0,D,0,0);build()};
+// projector beam from the top with dust floating through it
+const dust=(t,k)=>{
+ const c=W/2,top=-H*.12,fl=.85+.15*Math.sin(t*.007)*Math.sin(t*.0023);
+ let g=fx.createLinearGradient(0,top,0,H);g.addColorStop(0,`rgba(255,236,225,${.13*fl})`);g.addColorStop(.7,`rgba(255,236,225,${.035*fl})`);g.addColorStop(1,"rgba(255,236,225,0)");
+ fx.fillStyle=g;fx.beginPath();fx.moveTo(c-W*.03,top);fx.lineTo(c+W*.03,top);fx.lineTo(c+W*.6,H);fx.lineTo(c-W*.6,H);fx.closePath();fx.fill();
+ g=fx.createRadialGradient(c,0,0,c,0,Math.max(W,H)*.35);g.addColorStop(0,`rgba(255,240,232,${.16*fl})`);g.addColorStop(1,"rgba(255,240,232,0)");fx.fillStyle=g;fx.fillRect(0,0,W,H*.6);
+ for(const q of parts){
+  if(!still){q.x+=(q.vx+Math.sin(t*.0006+q.p)*.1)*k;q.y+=q.vy*k;if(q.y<-4){q.y=H+4;q.x=Math.random()*W}if(q.x<-4)q.x=W+4;else if(q.x>W+4)q.x=-4}
+  const lit=Math.abs(q.x-c)<W*.03+(q.y-top)/(H-top)*W*.57,a=(lit?.8:.18)*(.55+.45*Math.sin(t*.0021+q.p));
+  fx.fillStyle=q.red?`rgba(255,90,80,${a})`:`rgba(255,244,236,${a})`;fx.beginPath();fx.arc(q.x,q.y,q.r,0,6.283);fx.fill()}
+};
+// film strips drifting sideways; they also move at different speeds as you scroll
+const film=t=>{
+ for(const s of strips){const span=H+s.h*2,y=((s.y*H+s.h-scrollY*s.dp)%span+span)%span-s.h,off=((t*s.sp)%s.tw+s.tw)%s.tw;
+  fx.globalAlpha=s.a;for(let x=-off;x<W;x+=s.tw)fx.drawImage(s.c,x,y,s.tw,s.h)}
+ fx.globalAlpha=1;
+};
+// flowing sound waves with a level meter along the bottom
+const waves=t=>{
+ const sc=Math.min(1,.45+W/1600);for(let k=0;k<5;k++){const base=H*(.22+k*.14),amp=H*(.04+.012*k)*sc,ph=t*.0004*(1+k*.18)+k*1.9;
+  fx.beginPath();for(let x=0;x<=W+6;x+=6){const u=x/W,y=base+Math.sin(u*8.2+ph)*amp*Math.sin(u*Math.PI)+Math.sin(u*19-ph*1.7)*amp*.3;x?fx.lineTo(x,y):fx.moveTo(x,y)}
+  const col=k%2?"245,245,244":"255,59,48",g=fx.createLinearGradient(0,0,W,0);g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(.5,`rgba(${col},${k%2?.3:.48})`);g.addColorStop(1,`rgba(${col},0)`);
+  fx.strokeStyle=g;fx.lineWidth=7;fx.globalAlpha=.18;fx.stroke();fx.lineWidth=1.3;fx.globalAlpha=1;fx.stroke()}
+ const n=Math.round(W/12);for(let i=0;i<n;i++){const v=Math.abs(Math.sin(i*.37+t*.0021)*Math.sin(i*.11-t*.0013)),h=8+v*H*.12;fx.fillStyle=`rgba(255,59,48,${.05+v*.11})`;fx.fillRect(i*12+2,H-h,7,h)}
+};
+const frame=now=>{const k=last?Math.min((now-last)/16.7,3):1;last=now;fx.clearRect(0,0,W,H);(bgMode==="film"?film:bgMode==="waves"?waves:dust)(now,k);if(!still&&!document.hidden)raf=requestAnimationFrame(frame)};
+const redraw=()=>{if(still)frame(performance.now())};
+addEventListener("resize",()=>{size();redraw()});
+document.addEventListener("visibilitychange",()=>{cancelAnimationFrame(raf);last=0;if(!document.hidden&&!still)raf=requestAnimationFrame(frame)});
+if(still)addEventListener("scroll",()=>{if(bgMode==="film")redraw()},{passive:true});
+window.setBg=m=>{bgMode=m;build();redraw()};
+size();if(still)redraw();else raf=requestAnimationFrame(frame);
+}
 // motion
 if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion:reduce)").matches){
 gsap.registerPlugin(ScrollTrigger);
